@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vault-white: #FFFFFF;
+  --color-vault-ice: #EAF4FF;
+  --color-vault-blue: #4A90E2;
+  --color-vault-deep: #2C5F9E;
+  --color-vault-slate: #3A4A5C;
+  --color-vault-muted: #7A8EA3;
+  --color-vault-border: #D6E4F0;
+  --color-vault-bg: #F4F8FC;
+  --color-vault-card: #FFFFFF;
+  --color-vault-hover: #E0EDFB;
+  --color-vault-success: #34C472;
+  --color-vault-danger: #E54D4D;
+
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-vault-bg);
+    color: var(--color-vault-slate);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-vault-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-vault-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-vault-muted); }
+
+.code-block {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: fadeSlideIn 0.4s ease-out;
+}
+
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(74, 144, 226, 0.12);
+}
+
+textarea:focus, input:focus, select:focus {
+  outline: none;
+  border-color: var(--color-vault-blue) !important;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter {
+  animation: toastIn 0.3s ease-out;
+}
